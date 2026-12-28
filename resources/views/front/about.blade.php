@@ -84,11 +84,8 @@
                             India's manufacturing sector and becoming a preferred partner globally.
                         </p>
                     </div>
-                    <div class="col-md-6">
-                        <img src="{{ asset('assets/img/c1.png') }}" class="img-fluid">
-                    </div>
-                    <div class="col-md-6">
-                        <img src="{{ asset('assets/img/c2.png') }}" class="img-fluid">
+                    <div class="col-12 mt-4">
+                        @include('front.partials.certificates')
                     </div>
                 </div>
             </div>

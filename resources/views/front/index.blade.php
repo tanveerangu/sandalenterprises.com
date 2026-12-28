@@ -192,6 +192,12 @@
             </div>
         </section>
 
+        <section class="section--padding pt-0">
+            <div class="container">
+                @include('front.partials.certificates')
+            </div>
+        </section>
+
         <section class="testimonial__section testimonial__bg section--padding">
             <div class="container" data-aos="fade-up" data-aos-duration="1500">
                 <div class="section__heading style2 text-center mb-40">
