@@ -23,6 +23,8 @@ use Illuminate\Support\Facades\Artisan;
 
 Route::get('/', [HomeController::class, 'index'])->name('index');
 Route::get('/about', [HomeController::class, 'about'])->name('about');
+Route::get('/home1', [HomeController::class, 'home1'])->name('home1');
+Route::get('/about1', [HomeController::class, 'about1'])->name('about1');
 Route::get('/our-products', [HomeController::class, 'products'])->name('products');
 Route::get('/blogs', [HomeController::class, 'blogs'])->name('blogs');
 Route::get('/blog-details/{slug}', [HomeController::class, 'blogDetails'])->name('blog.details');

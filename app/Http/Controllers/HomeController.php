@@ -27,6 +27,15 @@ class HomeController extends Controller
         return view('front.about', compact('testimonials'));
     }
 
+    public function home1()
+    {
+        return view('front.home1', $this->index()->getData());
+    }
+    public function about1()
+    {
+        return view('front.about1', $this->about()->getData());
+    }
+
     public function products(Request $request)
     {
         $product_categories = ProductCategory::with('products')->get();

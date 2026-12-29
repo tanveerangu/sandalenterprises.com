@@ -1,152 +1,144 @@
 @extends('layouts.front')
 @section('content')
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&display=swap">
-    <style>
-        .ab { --ink: #18222d; --sheet: #eef1f3; --line: #c5ced6; --accent: var(--secondary-color); color: var(--ink); }
-        .ab h1, .ab-h2, .ab h3, .ab dd { font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; color: var(--ink); line-height: 1.1; }
-        .ab p { font-size: 16px; line-height: 1.7; margin-bottom: 16px; max-width: 68ch; }
-        .ab-h2 { font-size: clamp(30px, 3.6vw, 44px); margin-bottom: 20px; }
-        .ab img { display: block; width: 100%; }
-        .ab-section { padding: 80px 0; }
-        .ab .section__heading--maintitle { font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; font-size: clamp(30px, 3.6vw, 44px); text-transform: none; }
-
-        .ab-hero { position: relative; min-height: 520px; display: flex; align-items: flex-end; background: var(--ink); }
-        .ab-hero > img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
-        .ab-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(24,34,45,.92) 20%, rgba(24,34,45,.35)); }
-        .ab-hero .container { position: relative; z-index: 1; padding-top: 70px; padding-bottom: 130px; }
-        .ab-hero h1 { color: #fff; font-size: clamp(38px, 6vw, 72px); max-width: 14em; margin-bottom: 20px; }
-        .ab-hero p { color: #e3e8ec; font-size: 18px; max-width: 52ch; margin: 0; }
-
-        /* Title block, as on an engineering drawing */
-        .ab-block { position: relative; z-index: 2; margin: -64px 0 0; display: grid; grid-template-columns: 1fr 1fr 1.4fr 2fr; background: #fff; border: 2px solid var(--ink); }
-        .ab-block div { padding: 18px 20px; border-left: 1px solid var(--ink); }
-        .ab-block div:first-child { border-left: 0; }
-        .ab-block dt { font-size: 14px; font-weight: 400; color: #55636f; margin-bottom: 4px; }
-        .ab-block dd { font-size: 24px; font-weight: 700; margin: 0; }
-
-        .ab-story { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-        .ab-story img { aspect-ratio: 4 / 3; object-fit: cover; }
-        .ab-lead { border-left: 4px solid var(--accent); padding-left: 16px; margin-top: 28px; }
-        .ab-lead h3 { font-size: 24px; margin-bottom: 2px; }
-
-        .ab-floor { background: var(--sheet); }
-        .ab-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
-        .ab-photos figure { margin: 0; }
-        .ab-photos img { aspect-ratio: 4 / 3; object-fit: cover; }
-        .ab-photos figcaption { font-size: 15px; padding-top: 10px; border-top: 2px solid var(--ink); margin-top: 10px; }
-
-        .ab-numbers { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 56px 0 0; }
-        .ab-numbers div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 24px 0; }
-        .ab-numbers dt { font-size: 15px; font-weight: 400; }
-        .ab-numbers dd { font-size: 48px; font-weight: 700; margin: 0; }
-
-        .ab-purpose { background: var(--ink); }
-        .ab-purpose .container { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
-        .ab-purpose .ab-h2, .ab-purpose p { color: #fff; }
-        .ab-purpose p { margin: 0; }
-
-        .ab-contact { border-top: 1px solid var(--line); }
-        .ab-contact .container { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
-        .ab-contact .ab-h2 { margin: 0; }
-
-        @media (max-width: 991px) {
-            .ab-block { grid-template-columns: 1fr 1fr; }
-            .ab-block div:nth-child(3) { border-left: 0; }
-            .ab-block div:nth-child(n+3) { border-top: 1px solid var(--ink); }
-            .ab-story, .ab-purpose .container { grid-template-columns: 1fr; gap: 32px; }
-        }
-        @media (max-width: 575px) {
-            .ab-section { padding: 56px 0; }
-            .ab-photos { grid-template-columns: 1fr; }
-            .ab-block dd { font-size: 20px; }
-            .ab-block div { padding: 14px; }
-            .ab-numbers dd { font-size: 34px; }
-        }
-    </style>
-
     <main class="main__content_wrapper">
-        <div class="ab">
-            <section class="ab-hero">
-                <img src="{{ asset('assets/img/about/press-line.webp') }}" alt="Line of power presses in the Sandal Enterprises workshop">
-                <div class="container">
-                    <h1>Precision sheet metal components, made in Ludhiana</h1>
-                    <p>Sandal Enterprises Pvt. Ltd. manufactures and supplies components for OEMs and Tier 1 suppliers across industrial sectors.</p>
+
+        <!-- Start breadcrumb section -->
+        <section class="breadcrumb__section breadcrumb__bg">
+            <div class="container" data-aos="fade-up" data-aos-duration=
+            "1500">
+                <div class="row row-cols-1">
+                    <div class="col">
+                        <div class="breadcrumb__content text-center">
+                            <ul class="breadcrumb__content--menu d-flex justify-content-center">
+                                <li class="breadcrumb__content--menu__items"><a href="{{ route('index') }}">Home</a></li>
+                                <li class="breadcrumb__content--menu__items"><span>About Us</span></li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
-            </section>
-
-            <div class="container">
-                <dl class="ab-block">
-                    <div><dt>Established</dt><dd>2009</dd></div>
-                    <div><dt>Industry experience</dt><dd>30+ years</dd></div>
-                    <div><dt>Works</dt><dd>Ludhiana, Punjab</dd></div>
-                    <div><dt>Certified to</dt><dd>ISO 9001:2015<br>IATF 16949:2016</dd></div>
-                </dl>
             </div>
+        </section>
+        <!-- End breadcrumb section -->
 
-            <section class="ab-section">
-                <div class="container">
-                    <div class="ab-story">
-                        <div>
-                            <h2 class="ab-h2">Who we are</h2>
-                            <p>Led by Mr. Sukhminder Singh and Mr. Gurvinder Singh, Sandal Enterprises is a trusted name in precision sheet metal components. Our company stands for quality, reliability and trustworthiness.</p>
-                            <p>We craft our products from quality-assured raw materials sourced from reliable vendors, for better performance, durability and uptime.</p>
-                            <p>Customer satisfaction is our top priority. Advanced manufacturing techniques, stringent quality control and a dedicated workforce help us deliver dependable products that meet international quality standards at leading industry prices.</p>
-                            <div class="ab-lead">
-                                <h3>Gurwinder Singh</h3>
-                                <span>Company CEO</span>
+        <!-- Start about section -->
+        <section class="about__section section--padding mb-95">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6 mb-4" data-aos="fade-right" data-aos-duration="1500">
+                        <div class="about__thumb">
+                            <img class="about__thumb--img border-radius-5" src="assets/img/other/about-thumb-list1.webp"
+                                alt="about-thumb" style="width: 100%;height: 500px;object-fit: cover;">
+                        </div>
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left" data-aos-duration="1500">
+                        <div class="about__content">
+                            <span class="about__content--subtitle text__secondary mb-20"> About Us</span>
+                            <h2 class="about__content--maintitle mb-25">Sandal Enterprises Pvt. Ltd.</h2>
+                            <p class="about__content--desc mb-20">Established in 2009 and backed by over 30 years of
+                                industry experience, Sandal Enterprises, based in Ludhiana, Punjab, is a trusted name in the
+                                manufacturing and supply of precision sheet metal components. Led by Mr. Sukhminder Singh
+                                and Mr. Gurvinder Singh , the company is certified with ISO 9001:2015 and IATF 16949:2016,
+                                reflecting our unwavering commitment to quality and continuous improvement.</p>
+                            <p>
+                                We proudly serve OEMs and Tier 1 suppliers across various industrial sectors. Our company
+                                stands for quality, reliability, and trustworthiness. With a strong focus on excellence, we
+                                manufacture components that meet the highest industry standards.
+                            </p>
+                            <div class="about__author position__relative">
+                                <h3 class="about__author--name h4">Gurwinder Singh</h3>
+                                <span class="about__author--rank">Company CEO</span>
                             </div>
                         </div>
-                        <img src="{{ asset('assets/img/about/laser-cutting.webp') }}" alt="Fibre laser cutting machine" loading="lazy">
                     </div>
-
-                    <dl class="ab-numbers">
-                        <div><dt>Skilled team members</dt><dd>50</dd></div>
-                        <div><dt>Happy customers</dt><dd>1000</dd></div>
-                        <div><dt>Products</dt><dd>50</dd></div>
-                    </dl>
-                </div>
-            </section>
-
-            <section class="ab-section ab-floor">
-                <div class="container">
-                    <h2 class="ab-h2">Inside our works</h2>
-                    <div class="ab-photos">
-                        <figure>
-                            <img src="{{ asset('assets/img/about/die-racks.webp') }}" alt="Racks of press dies" loading="lazy">
-                            <figcaption>Die storage</figcaption>
-                        </figure>
-                        <figure>
-                            <img src="{{ asset('assets/img/about/tool-bench.webp') }}" alt="Machines on a workshop bench" loading="lazy">
-                            <figcaption>Machine bench</figcaption>
-                        </figure>
-                        <figure>
-                            <img src="{{ asset('assets/img/about/cmm-inspection.webp') }}" alt="Coordinate measuring machine" loading="lazy">
-                            <figcaption>Inspection on the coordinate measuring machine</figcaption>
-                        </figure>
+                    <div class="col-12 about__content mb-4">
+                        <p class="about__content--desc">
+                            All our products are crafted using premium, quality-assured raw materials sourced from
+                            reliable vendors. This ensures superior performance, enhanced durability, and greater
+                            uptime—delivering maximum value to our customers.
+                        </p>
+                        <p class="about__content--desc">
+                            At Sandal Enterprises, customer satisfaction is our top priority. Through advanced manufacturing
+                            techniques, stringent quality control processes, and a dedicated workforce, we strive to deliver
+                            dependable products that support the long-term success of our clients.
+                        </p>
+                        <p class="about__content--desc">
+                            Company is engaged in manufacturing and supplying a wide variety of Sheet Metal Components . "We
+                            are committed for quality & customer satisfaction" therefore, our product range is made in
+                            compliance with international quality standards and is offered at leading industry prices
+                        </p>
                     </div>
-                    <p style="margin: 28px 0 0"><a href="{{ route('infrastructure') }}" style="text-decoration: underline">See all our infrastructure</a></p>
-                </div>
-            </section>
-
-            <section class="ab-section ab-purpose">
-                <div class="container">
-                    <div>
-                        <h2 class="ab-h2">Our mission</h2>
-                        <p>To deliver high-quality, precision-engineered sheet metal components that exceed customer expectations in performance and reliability. We are committed to innovation, continuous improvement, and building long-term partnerships with OEMs and Tier 1 suppliers through excellence in manufacturing, integrity, and customer-centric service.</p>
+                    <div class="col-md-6 mb-3">
+                        <h4>Our Mission</h4>
+                        <p class="about__content--desc">
+                            To deliver high-quality, precision-engineered sheet metal components that exceed customer
+                            expectations in performance and reliability. We are committed to innovation, continuous
+                            improvement, and building long-term partnerships with OEMs and Tier 1 suppliers through
+                            excellence in manufacturing, integrity, and customer-centric service.
+                        </p>
                     </div>
-                    <div>
-                        <h2 class="ab-h2">Our vision</h2>
-                        <p>To be recognized as a leading and trusted name in the sheet metal component industry, setting benchmarks in quality, technology and customer satisfaction, while contributing to the growth of India's manufacturing sector and becoming a preferred partner globally.</p>
+                    <div class="col-md-6 mb-3">
+                        <h4>OUR VISION</h4>
+                        <p class="about__content--desc">
+                            To be recognized as a leading and trusted name in the sheet metal component industry—setting
+                            benchmarks in quality, technology, and customer satisfaction—while contributing to the growth of
+                            India's manufacturing sector and becoming a preferred partner globally.
+                        </p>
+                    </div>
+                    <div class="col-12 mt-4">
+                        @include('front.partials.certificates')
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
+        <!-- End about section -->
 
-            <section class="ab-section">
-                <div class="container">
-                    @include('front.partials.certificates')
+        <!-- Start counterup banner section -->
+        <div class="counterup__banner--section counterup__banner__bg2" id="funfactId">
+            <div class="container">
+                <div class="row row-cols-1 align-items-center">
+                    <div class="col">
+                        <div
+                            class="counterup__banner--inner position__relative d-flex align-items-center justify-content-between">
+
+                            <div class="counterup__items text-center">
+                                <div class="counterup__icon mb-2">
+                                    <i class="fas fa-calendar-alt fa-2x" style="color: #f39c12;"></i>
+                                </div>
+                                <h2 class="counterup__title">YEARS OF <br> FOUNDATION</h2>
+                                <span class="counterup__number js-counter" data-count="10">10</span>
+                            </div>
+
+                            <div class="counterup__items text-center">
+                                <div class="counterup__icon mb-2">
+                                    <i class="fas fa-users fa-2x" style="color: #3498db;"></i>
+                                </div>
+                                <h2 class="counterup__title">SKILLED TEAM <br> MEMBERS</h2>
+                                <span class="counterup__number js-counter" data-count="50">50</span>
+                            </div>
+
+                            <div class="counterup__items text-center">
+                                <div class="counterup__icon mb-2">
+                                    <i class="fas fa-smile fa-2x" style="color: #2ecc71;"></i>
+                                </div>
+                                <h2 class="counterup__title">HAPPY <br> CUSTOMERS</h2>
+                                <span class="counterup__number js-counter" data-count="1000">1000</span>
+                            </div>
+
+                            <div class="counterup__items text-center">
+                                <div class="counterup__icon mb-2">
+                                    <i class="fas fa-box-open fa-2x" style="color: #e74c3c;"></i>
+                                </div>
+                                <h2 class="counterup__title">OUR <br> PRODUCTS</h2>
+                                <span class="counterup__number js-counter" data-count="50">50</span>
+                            </div>
+
+                        </div>
+                    </div>
                 </div>
-            </section>
+            </div>
         </div>
+        <!-- End counterup banner section -->
+
 
         <!-- Start testimonial section -->
         <section class="testimonial__section testimonial__bg section--padding">
@@ -251,13 +243,49 @@
         </section>
         <!-- End testimonial section -->
 
-        <div class="ab">
-            <section class="ab-section ab-contact">
-                <div class="container">
-                    <h2 class="ab-h2">Need a sheet metal component made?</h2>
-                    <a href="{{ route('contact') }}" class="search__filter--btn primary__btn w-auto">Contact us</a>
+        <!-- Start shipping section -->
+        <section class="shipping__section">
+            <div class="container">
+                <div class="shipping__inner style2 d-flex">
+                    <div class="shipping__items style2 d-flex align-items-center">
+                        <div class="shipping__icon">
+                            <img src="assets/img/other/shipping1.webp" alt="icon-img">
+                        </div>
+                        <div class="shipping__content">
+                            <h2 class="shipping__content--title h3">Trusted Expertise</h2>
+                            <p class="shipping__content--desc">Access well-researched</p>
+                        </div>
+                    </div>
+                    <div class="shipping__items style2 d-flex align-items-center">
+                        <div class="shipping__icon">
+                            <img src="assets/img/other/shipping2.webp" alt="icon-img">
+                        </div>
+                        <div class="shipping__content">
+                            <h2 class="shipping__content--title h3">24/7 Access</h2>
+                            <p class="shipping__content--desc">Contact us 24 hours a day</p>
+                        </div>
+                    </div>
+                    <div class="shipping__items style2 d-flex align-items-center">
+                        <div class="shipping__icon">
+                            <img src="assets/img/other/shipping3.webp" alt="icon-img">
+                        </div>
+                        <div class="shipping__content">
+                            <h2 class="shipping__content--title h3">Reliable & Accurate</h2>
+                            <p class="shipping__content--desc">You have 30 days to Return</p>
+                        </div>
+                    </div>
+                    <div class="shipping__items style2 d-flex align-items-center">
+                        <div class="shipping__icon">
+                            <img src="assets/img/other/shipping4.webp" alt="icon-img">
+                        </div>
+                        <div class="shipping__content">
+                            <h2 class="shipping__content--title h3">Secure & Confidential</h2>
+                            <p class="shipping__content--desc">Your data and activity are always protected</p>
+                        </div>
+                    </div>
                 </div>
-            </section>
-        </div>
+            </div>
+        </section>
+        <!-- End shipping section -->
     </main>
 @endsection
